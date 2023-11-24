@@ -4,9 +4,9 @@ Socket-proxy allows partial access to a Unix socket via TCP. A good use case is 
 
 # Samples
 
-## Dazzle
+## Dozzle
 
-Here is an example of running Dazzle without being root and without mounting the docker socket in the container. Note that some IP addresses are declared statically, so the socket proxy can be configured to only allow that specific IP address. This is not necessary, but it adds an extra layer of security.
+Here is an example of running Dozzle without being root and without mounting the docker socket in the container. Note that some IP addresses are declared statically, so the socket proxy can be configured to only allow that specific IP address. This is not necessary, but it adds an extra layer of security.
 
 **docker-compose.yml**
 ```
@@ -15,7 +15,7 @@ services:
     image: wollomatic/socket-proxy:1
     command:
       - '-loglevel=info'
-      - '-allowfrom=192.168.254.10/32' # allow only the dazzle container
+      - '-allowfrom=192.168.254.10/32' # allow only the dozzle container
       - '-listenip=0.0.0.0'
       - '-allowGET=/v1\..{2}/(containers/.*|events)'
       - '-allowHEAD=/_ping'
