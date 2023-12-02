@@ -6,6 +6,8 @@ Socket-proxy allows partial access to a Unix socket via TCP. A good use case is 
 
 ## Dozzle
 
+[Dozzle](https://github.com/amir20/dozzle) is an easy-to-use docker log viewer.
+
 Here is an example of running Dozzle without being root and without mounting the docker socket in the container. Note that some IP addresses are declared statically, so the socket proxy can be configured to only allow that specific IP address. This is not necessary, but it adds an extra layer of security.
 
 **docker-compose.yml**
