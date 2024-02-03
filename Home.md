@@ -17,11 +17,12 @@ services:
     image: wollomatic/socket-proxy:1
     command:
       - '-loglevel=info'
-      - '-allowfrom=192.168.254.10/32' # allow only the dozzle container
+      - '-allowfrom=dozzle' # allow only the dozzle container
       - '-listenip=0.0.0.0'
       - '-allowGET=/v1\..{2}/(containers/.*|events)'
       - '-allowHEAD=/_ping'
       - '-watchdoginterval=3600'
+      - '-stoponwatchdog'
       - '-shutdowngracetime=10'
     restart: unless-stopped
     read_only: true
@@ -37,7 +38,7 @@ services:
       - docker-proxynet
       
   dozzle:
-    image: amir20/dozzle:v5.4.2
+    image: amir20/dozzle:v6.1.1
     user: 65534:65534
     read_only: true
     mem_limit: 256M
@@ -52,17 +53,13 @@ services:
     environment:
       DOZZLE_REMOTE_HOST: tcp://dockerproxy:2375
     networks:
-      docker-proxynet:
-        ipv4_address: 192.168.254.10
-      dozzle: {}
+      - docker-proxynet
+      - dozzle
 
 networks:
   docker-proxynet:
     internal: true
     attachable: false
-    ipam:
-      config:
-        - subnet: 192.168.254.0/24
   dozzle:
     driver: bridge
     attachable: false
