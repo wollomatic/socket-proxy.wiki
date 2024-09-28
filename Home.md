@@ -19,7 +19,7 @@ services:
       - '-loglevel=info'
       - '-allowfrom=dozzle' # allow only the dozzle container
       - '-listenip=0.0.0.0'
-      - '-allowGET=/v1\..{2}/(containers/.*|events)'
+      - '-allowGET=/v1\..{2}/(containers/.*|events|info)'
       - '-allowHEAD=/_ping'
       - '-watchdoginterval=3600'
       - '-stoponwatchdog'
@@ -38,7 +38,7 @@ services:
       - docker-proxynet
       
   dozzle:
-    image: amir20/dozzle:v6.1.1
+    image: amir20/dozzle:v8.5.3
     user: 65534:65534
     read_only: true
     mem_limit: 256M
