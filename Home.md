@@ -64,3 +64,78 @@ networks:
     driver: bridge
     attachable: false
 ```
+
+## Using socket instead of TCP (example with Traefik)
+This is just an example to use a unix socket, no complete Traefik configuration. Traefik´s docker provider has to be configured to use the specified socket file:
+
+config/traefik.yaml (snippet)
+```
+providers:
+  docker:
+    exposedByDefault: false
+    endpoint: 'unix:///socket/traefik.sock'
+    network: traefik-servicenet
+```
+
+docker-compose.yaml
+```
+services:
+
+  socketproxy:
+    image: ghcr.io/wollomatic/socket-proxy:1.9.0
+    read_only: true
+    restart: unless-stopped
+    user: 65530:999
+    mem_limit: 128M
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges
+    command:
+      - -loglevel=debug
+      - -shutdowngracetime=5
+      - -allowGET=/v1\..{1,2}/(version|containers/.*|events.*)
+      - -watchdoginterval=60
+      - -stoponwatchdog
+      - -proxysocketendpoint=/socket/traefik.sock
+      - -proxysocketendpointfilemode=0600
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - socket:/socket/
+    network_mode: none
+
+  traefik:
+    image: traefik:v3.5.3
+    restart: unless-stopped
+    depends_on:
+      - socketproxy
+    read_only: true
+    mem_limit: 2G
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./config/traefik.yaml:/etc/traefik/traefik.yaml:ro
+      - ./config/dynamic/:/etc/traefik/dynamic/:ro
+      - socket:/socket/:ro
+    user: "65530:65530"
+    networks:
+      - traefik-servicenet
+    ports:
+      - "80:80/tcp"
+      - "443:443/tcp"
+
+networks:
+  traefik-servicenet:
+    external: true
+    name: traefik-servicenet
+
+volumes:
+  socket:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: size=1k,uid=65530,gid=0,mode=0700,noexec
+```
