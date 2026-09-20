@@ -979,7 +979,7 @@ Same as "List images" but with a path parameter.
 
 ## Distribution (`/distribution`)
 
-## Get image information from the registry (`GET /distribution/{name}/json`)
+### Get image information from the registry (`GET /distribution/{name}/json`)
 
 > Return image digest and platform information by contacting the registry.
 
