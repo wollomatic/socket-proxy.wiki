@@ -176,13 +176,13 @@ The POSIX `[:graph:]` (visible characters) and the shorthand `\S` (non-whitespac
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerList) | `GET` | `(/v[[:digit:].]+)?/containers/json(\?[[:graph:]]+)?` | `CONTAINERS=1` |
 
-## Create a container (`POST /containers/create`)
+### Create a container (`POST /containers/create`)
 
 | API version | Method | Regex | Equivalent (section) |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerCreate) | `POST` | `(/v[[:digit:].]+)?/containers/create(\?[[:graph:]]+)?` | `CONTAINERS=1` + `POST=1` |
 
-## Inspect a container (`GET /containers/{id}/json`)
+### Inspect a container (`GET /containers/{id}/json`)
 
 > Return low-level information about a container.
 
@@ -192,7 +192,7 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerInspect) | `GET` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/json(\?[[:graph:]]+)?` | `CONTAINERS=1` |
 
-## List processes running inside a container (`GET /containers/{id}/top`)
+### List processes running inside a container (`GET /containers/{id}/top`)
 
 > On Unix systems, this is done by running the `ps` command. This endpoint is not supported on Windows.
 
@@ -200,7 +200,7 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerTop) | `GET` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/top(\?[[:graph:]]+)?` | `CONTAINERS=1` or `ALLOW_TOP=1` |
 
-## Get container logs (`GET /containers/{id}/logs`)
+### Get container logs (`GET /containers/{id}/logs`)
 
 > Get `stdout` and `stderr` logs from a container.
 
@@ -208,7 +208,7 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerLogs) | `GET` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/logs(\?[[:graph:]]+)?` | `CONTAINERS=1` or `ALLOW_LOGS=1` |
 
-## Get changes on a container’s filesystem (`GET /containers/{id}/changes`)
+### Get changes on a container’s filesystem (`GET /containers/{id}/changes`)
 
 > Returns which files in a container's filesystem have been added, deleted, or modified.
 
@@ -216,7 +216,7 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerChanges) | `GET` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/changes` | `CONTAINERS=1` or `ALLOW_CHANGES=1` |
 
-## Export a container (`GET /containers/{id}/export`)
+### Export a container (`GET /containers/{id}/export`)
 
 > Export the contents of a container as a tarball.
 
@@ -232,7 +232,7 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerStats) | `GET` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/stats(\?[[:graph:]]+)?` | `CONTAINERS=1` |
 
-## Resize a container TTY (`POST /containers/{id}/resize`)
+### Resize a container TTY (`POST /containers/{id}/resize`)
 
 > Resize the TTY for a container.
 
@@ -240,31 +240,31 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerResize) | `POST` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/resize(\?[[:graph:]]+)?` | `CONTAINERS=1` + `POST=1` |
 
-## Start a container (`POST /containers/{id}/start`)
+### Start a container (`POST /containers/{id}/start`)
 
 | API version | Method | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerStart) | `POST` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/start(\?[[:graph:]]+)?` | `ALLOW_START=1` = `CONTAINERS=1` + `POST=1` |
 
-## Stop a container (`POST /containers/{id}/stop`)
+### Stop a container (`POST /containers/{id}/stop`)
 
 | API version | Method | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerStop) | `POST` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/stop(\?[[:graph:]]+)?` | `ALLOW_STOP=1` = `ALLOW_RESTARTS=1` = `CONTAINERS=1` + `POST=1` |
 
-## Restart a container (`POST /containers/{id}/restart`)
+### Restart a container (`POST /containers/{id}/restart`)
 
 | API version | Method | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerRestart) | `POST` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/restart(\?[[:graph:]]+)?` | `ALLOW_RESTARTS=1` = `CONTAINERS=1` + `POST=1` |
 
-## Kill a container (`POST /containers/{id}/kill`)
+### Kill a container (`POST /containers/{id}/kill`)
 
 | API version | Method | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerKill) | `POST` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/kill(\?[[:graph:]]+)?` | `ALLOW_RESTARTS=1` = `CONTAINERS=1` + `POST=1` |
 
-## Update a container (`POST /containers/{id}/update`)
+### Update a container (`POST /containers/{id}/update`)
 
 > Change various configuration options of a container without having to recreate it.
 
@@ -272,13 +272,13 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerUpdate) | `POST` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/update(\?[[:graph:]]+)?` | `CONTAINERS=1` + `POST=1` |
 
-## Rename a container (`POST /containers/{id}/rename`)
+### Rename a container (`POST /containers/{id}/rename`)
 
 | API version | Method | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerRename) | `POST` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/rename(\?[[:graph:]]+)?` | `CONTAINERS=1` + `POST=1` |
 
-## Pause a container (`POST /containers/{id}/pause`)
+### Pause a container (`POST /containers/{id}/pause`)
 
 > Use the freezer cgroup to suspend all processes in a container.
 
@@ -286,7 +286,7 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerPause) | `POST` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/pause` | `ALLOW_PAUSE=1` = `CONTAINERS=1` + `POST=1` |
 
-## Unpause a container (`POST /containers/{id}/unpause`)
+### Unpause a container (`POST /containers/{id}/unpause`)
 
 > Resume a container which has been paused.
 
@@ -294,7 +294,7 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerUnpause) | `POST` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/unpause` | `ALLOW_UNPAUSE=1` = `CONTAINERS=1` + `POST=1` |
 
-## Attach to a container (`POST /containers/{id}/attach`)
+### Attach to a container (`POST /containers/{id}/attach`)
 
 > Attach to a container to read its output or send it input. You can attach to the same container multiple times and you can reattach to containers that have been detached.
 
@@ -302,13 +302,13 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerAttach) | `POST` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/attach(\?[[:graph:]]+)?` | `CONTAINERS=1` + `POST=1` |
 
-## Attach to a container via a websocket (`GET /containers/{id}/attach/ws`)
+### Attach to a container via a websocket (`GET /containers/{id}/attach/ws`)
 
 | API version | Method | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerAttachWebsocket) | `GET` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/attach/ws(\?[[:graph:]]+)?` | `CONTAINERS=1` |
 
-## Wait for a container (`POST /containers/{id}/wait`)
+### Wait for a container (`POST /containers/{id}/wait`)
 
 > Block until a container stops, then returns the exit code.
 
@@ -316,13 +316,13 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerWait) | `POST` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/wait(\?[[:graph:]]+)?` | `CONTAINERS=1` + `POST=1` |
 
-## Remove a container (`DELETE /containers/{id}`)
+### Remove a container (`DELETE /containers/{id}`)
 
 | API version | Method | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerDelete) | `DELETE` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)(\?[[:graph:]]+)?` | `CONTAINERS=1` + `POST=1` |
 
-## Get information about files in a container (`HEAD /containers/{id}/archive`)
+### Get information about files in a container (`HEAD /containers/{id}/archive`)
 
 > A response header `X-Docker-Container-Path-Stat` is returned, containing a base64-encoded JSON object with some filesystem header information about the path.
 
@@ -330,7 +330,7 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerArchiveInfo) | `HEAD` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/archive(\?[[:graph:]]+)?` | `ALLOW_ARCHIVE=1` or `CONTAINERS=1` |
 
-## Get an archive of a filesystem resource in a container (`GET /containers/{id}/archive`)
+### Get an archive of a filesystem resource in a container (`GET /containers/{id}/archive`)
 
 > Get a tar archive of a resource in the filesystem of container id.
 
@@ -338,7 +338,7 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/ContainerArchive) | `GET` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/archive(\?[[:graph:]]+)?` | `ALLOW_ARCHIVE=1` or `CONTAINERS=1` |
 
-## Extract an archive of files or folders to a directory in a container (`PUT /containers/{id}/archive`)
+### Extract an archive of files or folders to a directory in a container (`PUT /containers/{id}/archive`)
 
 > Upload a tar archive to be extracted to a path in the filesystem of container id. `path` parameter is asserted to be a directory. If it exists as a file, 400 error will be returned with message "not a directory".
 
@@ -346,7 +346,7 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Container/operation/PutContainerArchive) | `PUT` | `(/v[[:digit:].]+)?/containers(/[[:word:]-.]+)/archive(\?[[:graph:]]+)?` | `ALLOW_ARCHIVE=1` or `CONTAINERS=1` |
 
-## Delete stopped containers  (`POST /containers/prune`)
+### Delete stopped containers  (`POST /containers/prune`)
 
 | API version | Method | Regex | Equivalent |
 | --- | --- | --- | --- |
@@ -358,7 +358,7 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Image) | `GET`, `POST`, `DELETE` | `(/v[[:digit:].]+)?/(images\|build\|commit)((/\|\?)[[:graph:]]+)?` | `IMAGES=1` + `BUILD=1` + `COMMIT=1` + `POST=1` |
 
-## List images (`GET /images/json`)
+### List images (`GET /images/json`)
 
 > Returns a list of images on the server. Note that it uses a different, smaller representation of an image than inspecting a single image.
 
@@ -366,7 +366,7 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Image/operation/ImageList) | `GET` | `(/v[[:digit:].]+)?/images/json(\?[[:graph:]]+)?` | `IMAGES=1` |
 
-## Build an image (`POST /build`)
+### Build an image (`POST /build`)
 
 > Build an image from a tar archive with a `Dockerfile` in it.
 
@@ -374,13 +374,13 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Image/operation/ImageBuild) | `POST` | `(/v[[:digit:].]+)?/build(\?[[:graph:]]+)?` | `BUILD=1` + `POST=1` |
 
-## Delete builder cache (`POST /build/prune`)
+### Delete builder cache (`POST /build/prune`)
 
 | API version | Method | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Image/operation/BuildPrune) | `POST` | `(/v[[:digit:].]+)?/build/prune(\?[[:graph:]]+)?` | `BUILD=1` + `POST=1` |
 
-## Create an image (`POST /images/create`)
+### Create an image (`POST /images/create`)
 
 > Pull or import an image.
 
@@ -388,7 +388,7 @@ Same as "List containers" but with a path parameter.(/[[:word:]-.]+)
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Image/operation/ImageCreate) | `POST` | `(/v[[:digit:].]+)?/images/create(\?[[:graph:]]+)?` | `IMAGES=1` + `POST=1` |
 
-## Inspect an image (`GET /images/{name}/json`)
+### Inspect an image (`GET /images/{name}/json`)
 
 > Return low-level information about an image.
 
@@ -398,7 +398,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Image/operation/ImageInspect) | `GET` | `(/v[[:digit:].]+)?/images(/[[:word:]-.]+)/json(\?[[:graph:]]+)?` | `IMAGES=1` |
 
-## Get attestation statements for an image (`GET /images/{name}/attestations`)
+### Get attestation statements for an image (`GET /images/{name}/attestations`)
 
 > Return the in-toto attestation statements attached to the image for the given platform.
 
@@ -407,7 +407,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Image/operation/ImageAttestations) | `GET` | `(/v[[:digit:].]+)?/images(/[[:word:]-.]+)/attestations(\?[[:graph:]]+)?` | `IMAGES=1` |
 
-## Get the history of an image (`GET /images/{name}/history`)
+### Get the history of an image (`GET /images/{name}/history`)
 
 > Return parent layers of an image.
 
@@ -415,7 +415,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Image/operation/ImageHistory) | `GET` | `(/v[[:digit:].]+)?/images(/[[:word:]-.]+)/history(\?[[:graph:]]+)?` | `IMAGES=1` |
 
-## Push an image (`POST /images/{name}/push`)
+### Push an image (`POST /images/{name}/push`)
 
 > Push an image to a registry.
 
@@ -423,7 +423,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Image/operation/ImagePush) | `POST` | `(/v[[:digit:].]+)?/images(/[[:word:]-.]+)/push(\?[[:graph:]]+)?` | `IMAGES=1` + `POST=1` |
 
-## Tag an image (`POST /images/{name}/tag`)
+### Tag an image (`POST /images/{name}/tag`)
 
 > Create a tag that refers to a source image.
 
@@ -431,7 +431,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Image/operation/ImageTag) | `POST` | `(/v[[:digit:].]+)?/images(/[[:word:]-.]+)/tag(\?[[:graph:]]+)?` | `IMAGES=1` + `POST=1` |
 
-## Remove an image (`DELETE /images/{name}`)
+### Remove an image (`DELETE /images/{name}`)
 
 > Remove an image, along with any untagged parent images that were referenced by that image.
 
@@ -439,7 +439,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Image/operation/ImageDelete) | `DELETE` | `(/v[[:digit:].]+)?/images(/[[:word:]-.]+)(\?[[:graph:]]+)?` | `IMAGES=1` + `POST=1` |
 
-## Search images (`GET /images/search`)
+### Search images (`GET /images/search`)
 
 > Search for an image on Docker Hub.
 
@@ -447,19 +447,19 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Image/operation/ImageSearch) | `GET` | `(/v[[:digit:].]+)?/images/search(\?[[:graph:]]+)?` | `IMAGES=1` |
 
-## Delete unused images (`POST /images/prune`)
+### Delete unused images (`POST /images/prune`)
 
 | API version | Method | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Image/operation/ImagePrune) | `POST` | `(/v[[:digit:].]+)?/images/prune(\?[[:graph:]]+)?` | `IMAGES=1` + `POST=1` |
 
-## Create a new image from a container (`POST /commmit`)
+### Create a new image from a container (`POST /commmit`)
 
 | API version | Method | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Image/operation/ImageCommit) | `POST` | `(/v[[:digit:].]+)?/commit(\?[[:graph:]]+)?` | `COMMIT=1` + `POST=1` |
 
-## Export an image (`GET /images/{name}/get`)
+### Export an image (`GET /images/{name}/get`)
 
 > Get a tarball containing all images and metadata for a repository.
 
@@ -467,7 +467,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Image/operation/ImageGet) | `GET` | `(/v[[:digit:].]+)?/images(/[[:word:]-.]+)/get(\?[[:graph:]]+)?` | `IMAGES=1` |
 
-## Export several images (`GET /images/get`)
+### Export several images (`GET /images/get`)
 
 > Get a tarball containing all images and metadata for several image repositories.
 
@@ -475,7 +475,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Image/operation/ImageGetAll) | `GET` | `(/v[[:digit:].]+)?/images/get(\?[[:graph:]]+)?` | `IMAGES=1` |
 
-## Import images (`POST /images/load`)
+### Import images (`POST /images/load`)
 
 > Load a set of images and tags into a repository.
 
@@ -491,7 +491,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Network) | `GET`, `POST`, `DELETE` | `(/v[[:digit:].]+)?/networks((/\|\?)[[:graph:]]+)?` | `NETWORKS=1` + `POST=1` |
 
-## List networks (`GET /networks`)
+### List networks (`GET /networks`)
 
 > Returns a list of networks.
 
@@ -499,25 +499,25 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Network/operation/NetworkList) | `GET` | `(/v[[:digit:].]+)?/networks(\?[[:graph:]]+)?` | `NETWORKS=1` |
 
-## Inspect a network (`GET /networks/{id}`)
+### Inspect a network (`GET /networks/{id}`)
 
 | API version | Method | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Network/operation/NetworkInspect) | `GET` | `(/v[[:digit:].]+)?/networks(/[[:word:]-.]+)(\?[[:graph:]]+)?` | `NETWORKS=1` |
 
-## Remove a network (`DELETE /networks/{id}`)
+### Remove a network (`DELETE /networks/{id}`)
 
 | API version | Method | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Network/operation/NetworkDelete) | `DELETE` | `(/v[[:digit:].]+)?/networks(/[[:word:]-.]+)` | `NETWORKS=1` + `POST=1` |
 
-## Create a network (`POST /networks/create`)
+### Create a network (`POST /networks/create`)
 
 | API version | Method | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Network/operation/NetworkCreate) | `POST` | `(/v[[:digit:].]+)?/networks/create` | `NETWORKS=1` + `POST=1` |
 
-## Connect a container to a network (`POST /networks/{id}/connect`)
+### Connect a container to a network (`POST /networks/{id}/connect`)
 
 > The network must be either a local-scoped network or a swarm-scoped network with the `attachable` option set.
 
@@ -525,13 +525,13 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Network/operation/NetworkConnect) | `POST` | `(/v[[:digit:].]+)?/networks(/[[:word:]-.]+)/connect` | `NETWORKS=1` + `POST=1` |
 
-## Disconnect a container from a network (`POST /networks/{id}/disconnect`)
+### Disconnect a container from a network (`POST /networks/{id}/disconnect`)
 
 | API version | Method | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Network/operation/NetworkConnect) | `POST` | `(/v[[:digit:].]+)?/networks(/[[:word:]-.]+)/disconnect` | `NETWORKS=1` + `POST=1` |
 
-## Delete unused networks (`POST /networks/prune`)
+### Delete unused networks (`POST /networks/prune`)
 
 | API version | Method | Regex | Equivalent |
 | --- | --- | --- | --- |
@@ -545,25 +545,25 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Volume) | `GET`, `POST`, `DELETE`, `PUT` | `(/v[[:digit:].]+)?/volumes((/\|\?)[[:graph:]]+)?` | `VOLUMES=1` + `POST=1` |
 
-## List volumes (`GET /volumes`)
+### List volumes (`GET /volumes`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Volume/operation/VolumeList) | `GET` | `(/v[[:digit:].]+)?/volumes(\?[[:graph:]]+)?` | `VOLUMES=1` |
 
-## Create a volume (`POST /volumes/create`)
+### Create a volume (`POST /volumes/create`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Volume/operation/VolumeCreate) | `POST` | `(/v[[:digit:].]+)?/volumes/create` | `VOLUMES=1` + `POST=1` |
 
-## Inspect a volume (`GET /volumes/{name}`)
+### Inspect a volume (`GET /volumes/{name}`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Volume/operation/VolumeInspect) | `GET` | `(/v[[:digit:].]+)?/volumes(/[[:word:]-.]+)` | `VOLUMES=1` |
 
-## Update a volume (`PUT /volumes/{name}`)
+### Update a volume (`PUT /volumes/{name}`)
 
 > Valid only for Swarm cluster volumes.
 
@@ -571,13 +571,13 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Volume/operation/VolumeUpdate) | `PUT` | `(/v[[:digit:].]+)?/volumes(/[[:word:]-.]+)(\?[[:graph:]]+)?` | `VOLUMES=1` + `POST=1` |
 
-## Remove a volume (`DELETE /volumes/{name}`)
+### Remove a volume (`DELETE /volumes/{name}`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Volume/operation/VolumeDelete) | `DELETE` | `(/v[[:digit:].]+)?/volumes(/[[:word:]-.]+)(\?[[:graph:]]+)?` | `VOLUMES=1` + `POST=1` |
 
-## Delete unused volumes (`POST /volumes/prune`)
+### Delete unused volumes (`POST /volumes/prune`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
@@ -591,7 +591,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Exec) | `GET`, `POST` | `(/v[[:digit:].]+)?/(containers\|exec)((/\|\?)[[:graph:]]+)?` | `CONTAINERS=1` + `EXEC=1` + `POST=1` |
 
-## Create an exec instance (`POST /containers/{id}/exec`)
+### Create an exec instance (`POST /containers/{id}/exec`)
 
 > Run a command inside a running container.
 
@@ -599,7 +599,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Exec/operation/ContainerExec) | `POST` | `(/v[[:digit:].]+)?/container(/[[:word:]-.]+)/exec` | `CONTAINERS=1` + `POST=1` |
 
-## Start an exec instance (`POST /containers/{id}/start`)
+### Start an exec instance (`POST /containers/{id}/start`)
 
 > Starts a previously set up exec instance.
 
@@ -615,7 +615,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Exec/operation/ExecResize) | `POST` | `(/v[[:digit:].]+)?/exec(/[[:word:]-.]+)/start(\?[[:graph:]]+)?` | `EXEC=1` + `POST=1` |
 
-## Inspect an exec instance (`GET /exec/{id}/json`)
+### Inspect an exec instance (`GET /exec/{id}/json`)
 
 > Return low-level information about an exec instance.
 
@@ -631,43 +631,43 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Swarm) | `GET`, `POST` | `(/v[[:digit:].]+)?/swarm((/\|\?)[[:graph:]]+)?` | `SWARM=1` + `POST=1` |
 
-## Inspect swarm (`GET /swarm`)
+### Inspect swarm (`GET /swarm`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Swarm/operation/SwarmInspect) | `GET` | `(/v[[:digit:].]+)?/swarm` | `SWARM=1` |
 
-## Initialize a new swarm (`POST /swarm/init`)
+### Initialize a new swarm (`POST /swarm/init`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Swarm/operation/SwarmInit) | `POST` | `(/v[[:digit:].]+)?/swarm/init` | `SWARM=1` + `POST=1` |
 
-## Join an existing swarm (`POST /swarm/join`)
+### Join an existing swarm (`POST /swarm/join`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Swarm/operation/SwarmJoin) | `POST` | `(/v[[:digit:].]+)?/swarm/join` | `SWARM=1` + `POST=1` |
 
-## Leave a swarm (`POST /swarm/leave`)
+### Leave a swarm (`POST /swarm/leave`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Swarm/operation/SwarmLeave) | `POST` | `(/v[[:digit:].]+)?/swarm/leave(\?[[:graph:]]+)?` | `SWARM=1` + `POST=1` |
 
-## Update a swarm (`POST /swarm/update`)
+### Update a swarm (`POST /swarm/update`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Swarm/operation/SwarmUpdate) | `POST` | `(/v[[:digit:].]+)?/swarm/update(\?[[:graph:]]+)?` | `SWARM=1` + `POST=1` |
 
-## Get the unlock key (`GET /swarm/unlockkey`)
+### Get the unlock key (`GET /swarm/unlockkey`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Swarm/operation/SwarmUnlockkey) | `GET` | `(/v[[:digit:].]+)?/swarm/unlockkey` | `SWARM=1` |
 
-## Unlock a locked manager (`POST /swarm/unlock`)
+### Unlock a locked manager (`POST /swarm/unlock`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
@@ -681,25 +681,25 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Swarm) | `GET`, `POST`, `DELETE` | `(/v[[:digit:].]+)?/nodes((/\|\?)[[:graph:]]+)?` | `NODES=1` + `POST=1` |
 
-## List nodes (`GET /nodes`)
+### List nodes (`GET /nodes`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Node/operation/NodeList) | `GET` | `(/v[[:digit:].]+)?/nodes(\?[[:graph:]]+)?` | `NODES=1` |
 
-## Inspect a node (`GET /nodes/{id}`)
+### Inspect a node (`GET /nodes/{id}`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Node/operation/NodeInspect) | `GET` | `(/v[[:digit:].]+)?/nodes(/[[:word:]-.]+)` | `NODES=1` |
 
-## Delete a node (`DELETE /nodes/{id}`)
+### Delete a node (`DELETE /nodes/{id}`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Node/operation/NodeDelete) | `DELETE` | `(/v[[:digit:].]+)?/nodes(/[[:word:]-.]+)(\?[[:graph:]]+)?` | `NODES=1` + `POST=1` |
 
-# Update a node (`POST /nodes/{id}/update`)
+### Update a node (`POST /nodes/{id}/update`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
@@ -713,37 +713,37 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Service) | `GET`, `POST`, `DELETE` | `(/v[[:digit:].]+)?/services((/\|\?)[[:graph:]]+)?` | `SERVICES=1` + `POST=1` |
 
-## List services (`GET /services`)
+### List services (`GET /services`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Service/operation/ServiceList) | `GET` | `(/v[[:digit:].]+)?/services(\?[[:graph:]]+)?` | `SERVICES=1` |
 
-## Create a service (`POST /services/create`)
+### Create a service (`POST /services/create`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Service/operation/ServiceCreate) | `POST` | `(/v[[:digit:].]+)?/services/create` | `SERVICES=1` + `POST=1` |
 
-## Inspect a service (`GET `/services/{id}`)
+### Inspect a service (`GET `/services/{id}`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Node/operation/NodeInspect) | `GET` | `(/v[[:digit:].]+)?/services(/[[:word:]-.]+)(\?[[:graph:]]+)?` | `SERVICES=1` |
 
-## Delete a service (`DELETE `/services/{id}`)
+### Delete a service (`DELETE `/services/{id}`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Service/operation/ServiceDelete) | `DELETE` | `(/v[[:digit:].]+)?/services(/[[:word:]-.]+)` | `SERVICES=1`+ `POST=1` |
 
-## Update a service (`POST /services/{id}/update`)
+### Update a service (`POST /services/{id}/update`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Service/operation/ServiceUpdate) | `POST` | `(/v[[:digit:].]+)?/services(/[[:word:]-.]+)/update(\?[[:graph:]]+)?` | `SERVICES=1`+ `POST=1` |
 
-## Get service logs (`GET `/services/{id}/logs`)
+### Get service logs (`GET `/services/{id}/logs`)
 
 > Get `stdout` and `stderr` logs from a service.
 
@@ -757,19 +757,19 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Task) | `GET` | `(/v[[:digit:].]+)?/tasks((/\|\?)[[:graph:]]+)?` | `TASKS=1` |
 
-## List tasks (`GET /tasks`)
+### List tasks (`GET /tasks`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Task/operation/TaskList) | `GET` | `(/v[[:digit:].]+)?/tasks(\?[[:graph:]]+)?` | `TASKS=1` |
 
-## Inspect a task (`GET /tasks/{id}`)
+### Inspect a task (`GET /tasks/{id}`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Task/operation/TaskInspect) | `GET` | `(/v[[:digit:].]+)?/tasks(/[[:word:]-.]+)` | `TASKS=1` |
 
-## Get task logs (`GET `/tasks/{id}/logs`)
+### Get task logs (`GET `/tasks/{id}/logs`)
 
 > Get `stdout` and `stderr` logs from a task.
 
@@ -785,31 +785,31 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Secret) | `GET`, `POST`, `DELETE` | `(/v[[:digit:].]+)?/secrets((/\|\?)[[:graph:]]+)?` | `SECRETS=1` + `POST=1` |
 
-## List secrets (`GET /secrets`)
+##{ List secrets (`GET /secrets`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Secret/operation/SecretList) | `GET` | `(/v[[:digit:].]+)?/secrets(\?[[:graph:]]+)?` | `SECRETS=1` |
 
-## Create a secret (`POST /secrets/create`)
+### Create a secret (`POST /secrets/create`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Secret/operation/SecretCreate) | `POST` | `(/v[[:digit:].]+)?/secrets/create` | `SECRETS=1` + `POST=1` |
 
-## Inspect a secret (`GET /secrets/{id}`)
+### Inspect a secret (`GET /secrets/{id}`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Secret/operation/SecretInspect) | `GET` | `(/v[[:digit:].]+)?/secrets(/[[:word:]-.]+)` | `SECRETS=1` |
 
-## Delete a secret (èDELETE /secrets/{id}`)
+### Delete a secret (`DELETE /secrets/{id}`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Secret/operation/SecretDelete) | `DELETE` | `(/v[[:digit:].]+)?/secrets(/[[:word:]-.]+)` | `SECRETS=1` + `POST=1` |
 
-## Update a Secret (`POST /secrets/{id}/update`)
+### Update a Secret (`POST /secrets/{id}/update`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
@@ -823,31 +823,31 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Config) | `GET`, `POST`, `DELETE` | `(/v[[:digit:].]+)?/configs((/\|\?)[[:graph:]]+)?` | `CONFIGS=1` + `POST=1` |
 
-## List configs (`GET /configs`)
+### List configs (`GET /configs`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Config/operation/ConfigList) | `GET` | `(/v[[:digit:].]+)?/configs(\?[[:graph:]]+)?` | `CONFIGS=1` |
 
-## Create a config (`POST /configs/create`)
+### Create a config (`POST /configs/create`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Config/operation/ConfigCreate) | `POST` | `(/v[[:digit:].]+)?/configs/create` | `CONFIGS=1` + `POST=1` |
 
-## Inspect a config (`GET /configs/{id}`)
+### Inspect a config (`GET /configs/{id}`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Config/operation/ConfigInspect) | `GET` | `(/v[[:digit:].]+)?/configs(/[[:word:]-.]+)` | `CONFIGS=1` |
 
-## Delete a config (`DELETE /configs/{id}`)
+### Delete a config (`DELETE /configs/{id}`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Config/operation/ConfigDelete) | `DELETE` | `(/v[[:digit:].]+)?/configs(/[[:word:]-.]+)` | `CONFIGS=1` + `POST=1` |
 
-## Update a Config (`POST /configs/{id}/update`)
+### Update a Config (`POST /configs/{id}/update`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
@@ -859,7 +859,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Plugin) | `GET`, `POST`, `DELETE` | `(/v[[:digit:].]+)?/plugins((/\|\?)[[:graph:]]+)?` | `PLUGINS=1` + `POST=1` |
 
-## List plugins (`GET /plugins`)
+### List plugins (`GET /plugins`)
 
 > Returns information about installed plugins.
 
@@ -867,13 +867,13 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Plugin/operation/PluginList) | `GET` | `(/v[[:digit:].]+)?/plugins(\?[[:graph:]]+)?` | `PLUGINS=1` |
 
-## Get plugin privileges (`GET /plugins/privileges`)
+### Get plugin privileges (`GET /plugins/privileges`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Plugin/operation/GetPluginPrivileges) | `GET` | `(/v[[:digit:].]+)?/plugins/privileges(\?[[:graph:]]+)?` | `PLUGINS=1` |
 
-## Install a plugin (`POST /plugins/pull`)
+### Install a plugin (`POST /plugins/pull`)
 
 > Pulls and installs a plugin.
 
@@ -881,43 +881,43 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Plugin/operation/PluginPull) | `POST` | `(/v[[:digit:].]+)?/plugins/pull(\?[[:graph:]]+)?` | `PLUGINS=1` + `POST=1` |
 
-## Inspect a plugin (`GET /plugins/{name}/json`)
+### Inspect a plugin (`GET /plugins/{name}/json`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Plugin/operation/PluginInspect) | `GET` | `(/v[[:digit:].]+)?/plugins(/[[:word:]-.]+)/json` | `PLUGINS=1` |
 
-## Remove a plugin (`DELETE /plugins/{name}`)
+### Remove a plugin (`DELETE /plugins/{name}`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Plugin/operation/PluginDelete) | `DELETE` | `(/v[[:digit:].]+)?/plugins(/[[:word:]-.]+)(\?[[:graph:]]+)?` | `PLUGINS=1` + `POST=1` |
 
-## Enable a plugin (`POST /plugins/{name}/enable`)
+### Enable a plugin (`POST /plugins/{name}/enable`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Plugin/operation/PluginEnable) | `POST` | `(/v[[:digit:].]+)?/plugins(/[[:word:]-.]+)/enable(\?[[:graph:]]+)?` | `PLUGINS=1` + `POST=1` |
 
-## Disable a plugin (`POST /plugins/{name}/disable`)
+### Disable a plugin (`POST /plugins/{name}/disable`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Plugin/operation/PluginDisable) | `POST` | `(/v[[:digit:].]+)?/plugins(/[[:word:]-.]+)/disable(\?[[:graph:]]+)?` | `PLUGINS=1` + `POST=1` |
 
-## Upgrade a plugin (`POST /plugins/{name}/upgrade`)
+### Upgrade a plugin (`POST /plugins/{name}/upgrade`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Plugin/operation/PluginUpgrade) | `POST` | `(/v[[:digit:].]+)?/plugins(/[[:word:]-.]+)/upgrade(\?[[:graph:]]+)?` | `PLUGINS=1` + `POST=1` |
 
-## Create a plugin (`POST /plugins/create`)
+### Create a plugin (`POST /plugins/create`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Plugin/operation/PluginCreate) | `POST` | `(/v[[:digit:].]+)?/plugins/create(\?[[:graph:]]+)?` | `PLUGINS=1` + `POST=1` |
 
-## Push a plugin (`POST /plugins/{name}/push`)
+### Push a plugin (`POST /plugins/{name}/push`)
 
 > Push a plugin to the registry.
 
@@ -925,7 +925,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Plugin/operation/PluginPush) | `POST` | `(/v[[:digit:].]+)?/plugins(/[[:word:]-.]+)/push(\?[[:graph:]]+)?` | `PLUGINS=1` + `POST=1` |
 
-## Configure a plugin (`POST /plugins/{name}/set`)
+### Configure a plugin (`POST /plugins/{name}/set`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
@@ -933,7 +933,7 @@ Same as "List images" but with a path parameter.
 
 ## System (`/auth`, `/info`, `/version`, `/_ping`, `/events`, `/system`)
 
-## Check auth configuration (`POST /auth`)
+### Check auth configuration (`POST /auth`)
 
 > Validate credentials for a registry and, if available, get an identity token for accessing the registry without password.
 
@@ -941,13 +941,13 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/System/operation/SystemAuth) | `POST` | `(/v[[:digit:].]+)?/auth` | `AUTH=1` + `POST=1` |
 
-## Get system information (`GET /info`)
+### Get system information (`GET /info`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/System/operation/SystemAuth) | `GET` | `(/v[[:digit:].]+)?/info` | `INFO=1` |
 
-## Get version (`GET /version`)
+### Get version (`GET /version`)
 
 > Returns the version of Docker that is running and various information about the system that Docker is running on.
 
@@ -955,7 +955,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/System/operation/SystemAuth) | `GET` | `(/v[[:digit:].]+)?/version` | `VERSION=1` |
 
-## Ping (`GET /_ping` & `HEAD /_ping`)
+### Ping (`GET /_ping` & `HEAD /_ping`)
 
 > This is a dummy endpoint you can use to test if the server is accessible.
 
@@ -963,7 +963,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55 (`GET`)](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/System/operation/SystemPing) & [v1.55 (`HEAD`)](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/System/operation/SystemPingHead) | `GET`, `HEAD` | `(/v[[:digit:].]+)?/_ping` | `PING=1` |
 
-## Monitor events (`GET /events`)
+### Monitor events (`GET /events`)
 
 > Stream real-time events from the server.
 
@@ -971,7 +971,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/System/operation/SystemEvents) | `GET` | `(/v[[:digit:].]+)?/events(\?[[:graph:]]+)?` | `EVENTS=1` |
 
-## Get data usage information (`GET /system/df`)
+### Get data usage information (`GET /system/df`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
@@ -991,7 +991,7 @@ Same as "List images" but with a path parameter.
 
 > [v1.53](https://docs.docker.com/reference/api/engine/version-history/#v153-api-changes): This endpoint is deprecated and will be removed in a future version. 
 
-## DEPRECATED: Initialize interactive session (`POST /session`)
+### DEPRECATED: Initialize interactive session (`POST /session`)
 
 > Start a new interactive session with a server.
 
