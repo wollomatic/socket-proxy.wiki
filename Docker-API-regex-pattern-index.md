@@ -785,7 +785,7 @@ Same as "List images" but with a path parameter.
 | --- | --- | --- | --- |
 | [v1.55](https://docs.docker.com/reference/api/engine/version/v1.55/#tag/Secret) | `GET`, `POST`, `DELETE` | `(/v[[:digit:].]+)?/secrets((/\|\?)[[:graph:]]+)?` | `SECRETS=1` + `POST=1` |
 
-##{ List secrets (`GET /secrets`)
+### List secrets (`GET /secrets`)
 
 | API version | Methods | Regex | Equivalent |
 | --- | --- | --- | --- |
