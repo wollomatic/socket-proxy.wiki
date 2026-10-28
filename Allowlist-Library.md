@@ -46,7 +46,7 @@ Tested with version 3.7.13
 
 | Method | Allow List
 | -------| ----------
-| `GET`  | `(/v[[:digit:].]+)?/(version\|containers\|_ping\|\info\|events)((/\|\?)[[:graph:]]+)?`
+| `GET`  | `(/v[[:digit:].]+)?/(version\|containers\|_ping\|info\|events)((/\|\?)[[:graph:]]+)?`
 | `HEAD` | `(/v[[:digit:].]+)?/_ping`
 
 ## Watchtower
